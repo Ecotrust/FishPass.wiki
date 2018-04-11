@@ -26,4 +26,14 @@ The file is not yet included in the code base. If that continues to be the case,
       ```
       export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib
       ```
+
+## Load the library:
+Every time you log in to the machine with your current user in the future the libraries will load as expected.
+
+However if you don't want to log out and back in again, you can run:
+`source ~/.bashrc`
+
+You will deactivate your virtaulenv if activated (you can reactivate it)
+
+
       
