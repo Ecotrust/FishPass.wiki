@@ -7,17 +7,26 @@ The file is not yet included in the code base. If that continues to be the case,
    * Running the build process below misses a Fortran Compiler while compiling
       * `sudo apt-get install gfortran`
       * `sudo apt-get install subversion`
-   * Go to the [Cbc site](https://projects.coin-or.org/Cbc) and follow instructions for downloading from source
-      * OptiPass was built with v2.9.9
+   * Go to the [Cbc site](https://projects.coin-or.org/Cbc) and follow instructions for [downloading from source](https://projects.coin-or.org/Cbc#DownloadandInstall)
+      * OptiPass was built with v2.9.9  
+         * it is recommended you use subversion to get the files, but zipped downloads are available as well:
+            * [.tgz](https://www.coin-or.org/download/source/Cbc/Cbc-2.9.9.tgz)
+            * [.zip](https://www.coin-or.org/download/source/Cbc/Cbc-2.9.9.zip)
+         * git can also be used, but the installation is more streamlined with subversion. If you prefer to use git, please refer to the [directions in the site above](https://projects.coin-or.org/Cbc#DownloadandInstall)
       ```
       mkdir /usr/local/apps/marineplanner-core/apps/FishPass/build
       cd /usr/local/apps/marineplanner-core/apps/FishPass/build
       svn checkout https://projects.coin-or.org/svn/Cbc/releases/2.9.9 Cbc-2.9.9
-      cd Cbc-2.9.9
+      cd Cbc-2.9.9/
       ./configure
       make
       make install
       ```
+      * svn checkout takes ~ 1 min
+      * ./configure takes ~ 1 min
+      * make takes ~ 12 mins
+      * make install takes ~ 30 secs
+
       * This does not permanently add the library to your path, to do that:
       ```
       sudo vim ~/.bashrc
