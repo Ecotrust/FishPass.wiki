@@ -29,13 +29,18 @@ The file is not yet included in the code base. If that continues to be the case,
 
       * This does not permanently add the library to your path, to do that:
       ```
-      sudo vim /etc/bash.bashrc
+      sudo vim /etc/environment
       ```
-      * add the following line to the bottom of the file and save:
+      * edit the PATH line to have this at the end and save:
       ```
-      export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib
+      :/usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib
       ```
-* NOTE: Editing /etc/bash.bashrc is not officially recommended, but I feel is safer than the recommended approach of editing /etc/environment and appending `:/usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib` to the PATH variable
+
+      Install PCRB:
+      ```
+      sudo apt-get install libpcre3 libpcre3-dev
+      ```
+      * NOTE: I'm not sure if this helps - I'm getting desperate to solve why the www-user can't find the library.
 
 ## Load the library:
 You should reboot the server:
