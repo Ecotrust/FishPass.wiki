@@ -29,20 +29,16 @@ The file is not yet included in the code base. If that continues to be the case,
 
       * This does not permanently add the library to your path, to do that:
       ```
-      sudo vim ~/.bashrc
+      sudo vim /etc/bash.bashrc
       ```
       * add the following line to the bottom of the file and save:
       ```
       export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib
       ```
+* NOTE: Editing /etc/bash.bashrc is not officially recommended, but I feel is safer than the recommended approach of editing /etc/environment and appending `:/usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib` to the PATH variable
 
 ## Load the library:
-Every time you log in to the machine with your current user in the future the libraries will load as expected.
-
-However if you don't want to log out and back in again, you can run:
-`source ~/.bashrc`
-
-You will deactivate your virtaulenv if activated (you can reactivate it)
-
-
-      
+You should reboot the server:
+```
+sudo reboot
+```
