@@ -36,11 +36,14 @@ The file is not yet included in the code base. If that continues to be the case,
       :/usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib
       ```
 
-      Install PCRB:
+      * Add the library where www-data can use it (I'm not sure why editing PATH didn't do this, but www-data is special and needs to be pampered like this):
       ```
-      sudo apt-get install libpcre3 libpcre3-dev
+      sudo vim /etc/ld.so.conf.d/libc.conf
       ```
-      * NOTE: I'm not sure if this helps - I'm getting desperate to solve why the www-user can't find the library.
+      * add the line:
+      ```
+      /usr/local/apps/marineplanner-core/apps/FishPass/build/Cbc-2.9.9/lib
+      ```
 
 ## Load the library:
 You should reboot the server:
