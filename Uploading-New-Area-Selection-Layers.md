@@ -122,3 +122,22 @@ Once the file finishes uploading (this is done in the background) a new Tileset 
       * name_field - update this if it changed
 
 ## Import Process
+```
+WARNING: At the time of this writing, this process will alter any already extant project records that rely on Focus Areas of the specified layer 'type'. This script could be re-written to keep this data (storing layer type name with a list of unit IDs for each impacted project, then re-setting them with the new records) but there is not time now.
+```
+* upload the zipped shapefile onto your server (scp is likely the best tool for this)
+* ssh into your server
+* activate your virtual environment
+   * most likely `source /usr/local/apps/marineplanner-core/env/bin/activate`
+* cd to your project directory, so that you are in the same directory as `manage.py`
+   * this is most likely `cd /usr/local/apps/marineplanner-core/marineplanner`
+   * if the alias `dj` was created during installation, you can skip:
+      * activating your local environment
+      * cd-ing to `manage.py`
+      * typing `python manage.py` below, `dj` is shorthand for this.
+* run:
+```
+python manage.py import_focus_areas __SHAPEFILE_WITH_ABSOLUTE_PATH__ __LAYER_TYPE__
+```
+__SHAPEFILE_WITH_ABSOLUTE_PATH__: the location to which you uploaded your zipped shapefile, shapefile name included
+__LAYER_TYPE__: The type of the layer you specified for this in `project_settings.py` - FOCUS_AREA_TYPES
