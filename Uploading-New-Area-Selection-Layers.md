@@ -25,6 +25,7 @@ However, due to some functionality needs of the tool, including spatial filterin
 * For layers with lots of data, it may be best to delete any fields/Attributes/columns that aren't needed.
    * You NEED the Unique ID field
    * You may optionally select a "description" or a "name" type field (this will not be used explicitly)
+* Be sure to know WHO TO GIVE CREDIT TO for making this data set.
 
 ## Prepare the Data
 Once the data checkout out (the previous step), all you need to do now is:
@@ -60,7 +61,64 @@ Once the file finishes uploading (this is done in the background) a new Tileset 
 ## Configuration
 ### Adding a new layer
 * add new 'in_type' and matching 'id_field' and 'desc_field' in `fishpass/management/commands/import_focus_areas.py`
+* In `project_settings.py` update:
+   * FOCUS_AREA_TYPES
+      * must include a string representing the 'type' of layer you're loading (HUC X, County borders, etc...)
+   * FOCUS_AREA_FIELD_ID_LOOKUP
+      * Must pair your 'type' with the Unique ID field name discussed several times above
+* In `fishpass/static/fishpass/js/map/layers.js`:
+   * Add your layer to `app.mapbox.layers`:
+```
+'__LAYER_NAME__': {                          // Make this one up, use it below, too
+   id: '__MAPBOX_ID__',                      // The ID value copied from the MapBox Tileset record
+   id_field: '__UNIQUE_ID_FIELD__',          // The unique ID field we've been using all along
+   name_field: '__LAYER_NAME_FIELD__',       // Either a separate data field used for the layer, or just 
+                                                // __LAYER_NAME_FIELD__ over again
+   name: '__A_NICE_NAME_FOR_YOUR_LAYER__',  // The name of the layer that users will see in the picker
+   report_methods: ['filter'],
+   map_layer_id: '__LAYER_NAME__'           // The same __LAYER_NAME__ from above
+},
+```
+* Also in `fishpass/static/fishpass/js/map/layers.js` update:
+   * app.map.layer - must include an ol4 definition of your new layer:
+```
+   __LAYER_NAME__: {                                   // same __LAYER_NAME__ as above
+      layer: new ol.layer.VectorTile({
+        name: '__A_NICE_NAME_FOR_YOUR_LAYER__',        // same __...NICE_NAME...___ as above
+        title: '__A_NICE_NAME_FOR_YOUR_LAYER__',       // same __...NICE_NAME...___ as above
+        unitType: '__LAYER_TYPE_FROM_SETTINGS.PY__',   // What you named your layer 'type' in 
+                                                          // `project_settings.py`
+        id: '__LAYER_NAME__',                          // set id equal to x in app.map.layer.x
+        source: new ol.source.VectorTile({
+          attributions: '__LAYER_ATTRIBUTIONS__',      // Who deserves credit for the data
+          format: new ol.format.MVT({
+            featureClass: ol.Feature
+          }),
+          url: 'https://api.mapbox.com/v4/' + app.mapbox.layers.__LAYER_NAME__.id + '/{z}/{x}/{y}.mvt?access_token=' + app.mapbox.key
+        }),
+        style: app.map.styles.FocusArea,
+        visible: false,
+        renderBuffer: 500
+      }),
+      selectAction: focusAreaSelectAction
+    },
+```
+
+* in `fishpass/static/fishpass/js/map.js` update:
+   * find "if (app.map.overlays) {"
+      * add `app.map.overlays.getLayers().push(app.map.layer.__LAYER_NAME__.layer);
+         * Once again, __LAYER_NAME__ is the same value as above
 
 ### Updating an existing layer
+* If your ID or DESCRIPTION field names changed, update `fishpass/management/commands/import_focus_areas.py`:
+   * update 'id_field' and 'desc_field' for your 'in_type'
+* In `project_settings.py` update:
+   * FOCUS_AREA_FIELD_ID_LOOKUP
+      * Must pair your 'type' with the Unique ID field name discussed several times above
+* In `fishpass/static/fishpass/js/map/layers.js`:
+   * Update the relevant entry under `app.mapbox.layers`
+      * id - make it reflect the new MapBox Tileset record ID
+      * id_field - update this if it changed
+      * name_field - update this if it changed
 
 ## Import Process
