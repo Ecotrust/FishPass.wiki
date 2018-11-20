@@ -40,6 +40,22 @@ Once the data checkout out (the previous step), all you need to do now is:
 ## Upload to MapBox
 * Log in to MapBox. 
    * Ecotrust has created an account. Please reach out to us if you need access to this and do not have credentials. There is nothing stopping you from creating your own account, but further configurations to the code will need to be made to support this.
+* Navigate to MapBox Studio -> Tilesets
+   * [Tilesets Page](https://www.mapbox.com/studio/tilesets/)
+* Click on "New Tileset" and use the pop-up box to upload your zipped shapefile
+
+Once the file finishes uploading (this is done in the background) a new Tileset will appear on the screen with a similar name to what you just uploaded. You can click on these to get more information:
+* Map ID
+   * This is REQUIRED during the configuration step
+* Size
+   * This is good to watch to keep from going over the free-use quota (which is several gigs, so not a big concern)
+   * This is also a good indicator as to whether you should consider simplifying the data further:
+      * 15MB is roughly the upper limit of how much data a layer should contain to be usable
+* Zoom extent
+   * This tells you which zoom levels you will be able to see the data in the tool
+      * For users to see data without zooming in, you will want the lower "z" number to be 7 or less.
+* Layer details
+   * you should see at least 1 field (the field used for Unique ID)
 
 ## Configuration
 ### Adding a new layer
