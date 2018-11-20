@@ -23,6 +23,8 @@ However, due to some functionality needs of the tool, including spatial filterin
    * be sure to note which layer this attribute belongs to
    * CAPITALIZATION matters!
 * For layers with lots of data, it may be best to delete any fields/Attributes/columns that aren't needed.
+   * You NEED the Unique ID field
+   * You may optionally select a "description" or a "name" type field (this will not be used explicitly)
 
 ## Prepare the Data
 Once the data checkout out (the previous step), all you need to do now is:
@@ -41,7 +43,7 @@ Once the data checkout out (the previous step), all you need to do now is:
 
 ## Configuration
 ### Adding a new layer
-* add new 'in_type' and matching 'id_field' and 'desc_field' in `import_focus_areas.py`
+* add new 'in_type' and matching 'id_field' and 'desc_field' in `fishpass/management/commands/import_focus_areas.py`
 
 ### Updating an existing layer
 
