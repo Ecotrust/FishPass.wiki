@@ -1,4 +1,3 @@
-# Data
 ## Overview
 The data for 'area' selection layers (step one of FISHPass) has to exist in two locations for the tool to function:
 1. Served as a web map
@@ -23,13 +22,18 @@ However, due to some functionality needs of the tool, including spatial filterin
 * Identify and write down the attribute that can be used as a unique ID
    * be sure to note which layer this attribute belongs to
    * CAPITALIZATION matters!
-
+* For layers with lots of data, it may be best to delete any fields/Attributes/columns that aren't needed.
 
 ## Prepare the Data
 Once the data checkout out (the previous step), all you need to do now is:
 * zip the shapefile together 
    * with a name you will recognize
    * in a location you can access
+   * be sure to make a true zipfile (.zip), not a .tar, .gzip, .bz2, .rar, .war, or .7z
+   * As a proper shapefile, it must contain files with the following extensions (at least):
+      * .shp
+      * .dbf
+      * .shx
 
 ## Upload to MapBox
 * Log in to MapBox. 
@@ -37,6 +41,7 @@ Once the data checkout out (the previous step), all you need to do now is:
 
 ## Configuration
 ### Adding a new layer
+* add new 'in_type' and matching 'id_field' and 'desc_field' in `import_focus_areas.py`
 
 ### Updating an existing layer
 
