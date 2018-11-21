@@ -24,7 +24,8 @@ However, due to some functionality needs of the tool, including spatial filterin
    * CAPITALIZATION matters!
 * For layers with lots of data, it may be best to delete any fields/Attributes/columns that aren't needed.
    * You NEED the Unique ID field
-   * You may optionally select a "description" or a "name" type field (this will not be used explicitly)
+   * You may optionally select a "description" or a "name" type field
+      * if you do not, the "ID" will be used for this purpose
 * Be sure to know WHO TO GIVE CREDIT TO for making this data set.
 
 ## Prepare the Data
@@ -61,6 +62,7 @@ Once the file finishes uploading (this is done in the background) a new Tileset 
 ## Configuration
 ### Adding a new layer
 * add new 'in_type' and matching 'id_field' and 'desc_field' in `fishpass/management/commands/import_focus_areas.py`
+   * if you do not have a description field to use for `desc_field`, please use your ID field again.
 * In `project_settings.py` update:
    * FOCUS_AREA_TYPES
       * must include a string representing the 'type' of layer you're loading (HUC X, County borders, etc...)
